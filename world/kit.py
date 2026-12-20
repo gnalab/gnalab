@@ -116,6 +116,7 @@ class R:
         self.defs = {}
         self.layers["glow"] = self.layers["obj"]
         self.winbuf = None    # while a building is drawn: its windows, written once it's done
+        self.wet = set()      # water tiles, for the slab's edge
         self.pts = []
         self.cur = "obj"
         self.count = 0
@@ -235,6 +236,31 @@ class R:
             self.layers[self.cur].append('<path d="%s" class="%s"/>' % (d.replace(" -", "-"), cls))
             self.count += 1
 
+    def slab(self, depth=1.0, turf=0.14):
+        """The map's front and right edge as a row of cube blocks: a strip of the surface, earth below."""
+        W, H = self.bounds
+        x0, x1 = self.off, self.off + W
+        p, out = self.p, []
+        earth = p["dirt"] if self.th == "day" else shade(p["dirt"], 1.15)
+        for face, k, cells in (("front", 1, [((x, H - 1), (x, H, x + 1, H)) for x in range(x0, x1)]),
+                               ("side", 2, [((x1 - 1, y), (x1, y, x1, y + 1)) for y in range(H)])):
+            for t, (ax, ay, bx, by) in cells:
+                wet = t in self.wet
+                top = p["water"][0] if wet else self.tiles.get(t, p["grass"][0])
+                bands = [(0, -depth, top)] if wet else [(0, -turf, top), (-turf, -depth, earth)]
+                for z0, z1, col in bands:
+                    pts = [self.P(ax, ay, z0), self.P(bx, by, z0), self.P(bx, by, z1), self.P(ax, ay, z1)]
+                    c = shade(col, FACE[k])
+                    out.append('<polygon points="%s" fill="%s" stroke="%s" stroke-width=".5"/>'
+                               % (" ".join("%s,%s" % (self._f(a), self._f(b)) for a, b in pts), c, c))
+                if not wet:
+                    # the seam between two blocks
+                    (sx, sy), (ex, ey) = self.P(bx, by, -turf), self.P(bx, by, -depth)
+                    out.append('<path d="M%s %sL%s %s" stroke="%s" stroke-width=".6"/>'
+                               % (self._f(sx), self._f(sy), self._f(ex), self._f(ey), shade(earth, FACE[k] * 0.82)))
+        self.count += len(out)
+        return out
+
     # ground
     def ground(self, x, y, col):
         self.tiles[(x, y)] = col
@@ -254,6 +280,7 @@ class R:
                             % (" ".join("%s,%s" % (self._f(a), self._f(b)) for a, b in pts), col, col))
                 i = j + 1
         self.count += len(runs)
+        runs = self.slab() + runs
         L = self.layers
         defs = "<defs>%s</defs>" % "".join(self.defs.values()) if self.defs else ""
         return defs + "".join(runs + L["ground"] + L["net"] + L["shadow"] + L["obj"])
@@ -294,6 +321,7 @@ def heath(r, x, y):
 def water(r, x, y, shimmer=True, edges=None):
     """Plain water: one of two close tones per tile. In the SVG the fill drifts slowly (class wave)."""
     col = r.p["water"][0 if smooth(x, y, "water", 2.5) < 0.5 else 1]
+    r.wet.add((x, y))
     r.rect(x, y, x + 1, y + 1, 0, col, layer="ground",
            extra=' stroke="%s" stroke-width=".6" class="wave" style="animation-delay:-%ss"' % (col, r._f(smooth(x, y, "wd", 2.0) * 8)))
 

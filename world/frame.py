@@ -1,9 +1,9 @@
 """The 1280 × 620 frame: header, map, dates, motion."""
 from .kit import ACCENT, PAL
-from .rules import TIER, best_streak, generate, year_stats
+from .rules import TIER, generate, year_stats
 
 W, H = 1280, 620
-OX, OY = 110, 260      # grid origin: room for the header above the tallest towers
+OX, OY = 110, 248      # grid origin: room for the header above the tallest towers, the slab below
 FONT = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
 BUDGET_KB, BUDGET_SHAPES = 400, 6000
 
@@ -33,8 +33,6 @@ def render(theme, counts, dates, off, seed):
     r = generate(theme, counts, off=off, seed=seed, ox=OX, oy=OY)
     body = r.body()
     total, _, cap = year_stats([[c or 0 for c in wk] for wk in counts])
-    active = sum(1 for wk in counts for c in wk if c)
-    streak, _ = best_streak(counts)
     tier = TIER[cap] if total else "wilderness"
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{total:,} contributions in the last year, drawn as a {tier}">
 <style>{css(p, theme)}</style>
@@ -42,7 +40,7 @@ def render(theme, counts, dates, off, seed):
 <g>{body}</g>
 <g font-family="{FONT}" fill="{p['text']}">
 <text x="56" y="58" font-size="14" letter-spacing="4" fill="{p['muted']}">A YEAR, BUILT</text>
-<text x="56" y="92" font-size="28" font-weight="700">{total:,} <tspan font-size="15" font-weight="400" fill="{p['muted']}">{n(total, "contribution")} · {active} {n(active, "day")} · best streak {streak}</tspan></text>
+<text x="56" y="92" font-size="28" font-weight="700">{total:,} <tspan font-size="15" font-weight="400" fill="{p['muted']}">{n(total, "contribution")}</tspan></text>
 <text x="{W - 56}" y="58" font-size="14" letter-spacing="4" text-anchor="end" fill="{p['muted']}">TIER</text>
 <text x="{W - 56}" y="92" font-size="20" font-weight="700" text-anchor="end">{tier}</text>
 <text x="56" y="{H - 30}" font-size="13" fill="{p['muted']}">{dates[0]}</text>

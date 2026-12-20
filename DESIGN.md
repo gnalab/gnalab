@@ -86,6 +86,18 @@ tiles. Every tile, day or not, takes the highest influence that reaches it:
 beyond that it is wild. The style changes, never the height. Wild land thins to a single tree where
 it meets country.
 
+**Outskirts.** Towns and cities grow past the day rows. Each day of level 3+ reaches the country
+rows in its own and the neighbouring weeks: its level minus the distance, with the row distance
+weighted 1.4–2.6 per week (slow noise). Fields and farms don't spread. A quarter of the lots stay empty.
+Spilled buildings are midrise at most (level 4).
+
+**Skyline.** Within levels 5–6 the height also follows how busy the week was (three-week sum, ranked
+over the year): `t = 0.4 × t + 0.6 × rank`. The busiest stretches stand as downtowns. Heights stay
+inside the level's range.
+
+**Lots.** Towers and midrises shift up to ±0.06 tile on their lot and shrink up to 0.06 a side, so
+blocks don't line up exactly.
+
 ## 6. Roads and water
 
 1. **Rivers.** The three longest runs of 3+ weeks with nothing, between the first and last active

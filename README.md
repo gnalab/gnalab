@@ -1,13 +1,28 @@
 <img alt="gna" src="banner-dark.svg" width="100%">
 
-I build systems end to end: the NixOS config that runs my machines, the desktop shell I use on
-them, and the hardware they sit in. Everything here is something I use every day.
+---
 
-![NixOS](https://img.shields.io/badge/NixOS-1C1C22?style=flat-square&logo=nixos&logoColor=F1EEE8)
-![C#](https://img.shields.io/badge/C%23-1C1C22?style=flat-square&logo=dotnet&logoColor=F1EEE8)
-![TypeScript](https://img.shields.io/badge/TypeScript-1C1C22?style=flat-square&logo=typescript&logoColor=F1EEE8)
-![QML](https://img.shields.io/badge/QML-1C1C22?style=flat-square&logo=qt&logoColor=F1EEE8)
-![Linux](https://img.shields.io/badge/Linux-1C1C22?style=flat-square&logo=linux&logoColor=F1EEE8)
+<a href="https://github.com/gnalab/axon"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="axon-dark.svg">
+  <img alt="axon" src="axon-light.svg" width="280">
+</picture></a>
+
+The machines I use every day: an opinionated NixOS framework. If you want to know how I like things
+built, start here.
+
+---
+
+#### Things I work with
+
+<img src="icons/dotnet.svg" height="76" alt="C#"> <img src="icons/typescript.svg" height="76" alt="TypeScript"> <img src="icons/python.svg" height="76" alt="Python"> <img src="icons/qt.svg" height="76" alt="QML">&emsp;<img src="icons/nixos.svg" height="76" alt="NixOS"> <img src="icons/linux.svg" height="76" alt="Linux">&emsp;<img src="icons/unrealengine.svg" height="76" alt="UE5"> <img src="icons/blender.svg" height="76" alt="Blender"> <img src="icons/houdini.svg" height="76" alt="Houdini">
+
+#### Things I want to learn
+
+<img src="icons/cplusplus.svg" height="76" alt="C++"> <img src="icons/vulkan.svg" height="76" alt="Vulkan"> <img src="icons/opengl.svg" height="76" alt="OpenGL"> <img src="icons/shaders.svg" height="76" alt="HLSL · GLSL">
+
+---
+
+My last year on GitHub, grown into a little world.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gnalab/gnalab/output/world-dark.svg">
