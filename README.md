@@ -16,8 +16,8 @@
 </picture>
 </a>
 
-The machines I use every day: an opinionated NixOS framework. If you want to know how I like things
-built, start here.
+<p>The machines I use every day: </p>
+<p>an opinionated NixOS framework. If you want to know how I like things built, start here. </p>
 
 <br clear="left">
 
