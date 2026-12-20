@@ -3,7 +3,8 @@ from .kit import ACCENT, PAL
 from .rules import TIER, generate, year_stats
 
 W, H = 1280, 620
-OX, OY = 110, 248      # grid origin: room for the header above the tallest towers, the slab below
+OX, OY = 110, 248      # grid origin before centring
+TOP, FOOT = 112, 572   # the map's room between the header and the dates
 FONT = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
 BUDGET_KB, BUDGET_SHAPES = 400, 6000
 
@@ -32,12 +33,17 @@ def render(theme, counts, dates, off, seed):
     p = PAL[theme]
     r = generate(theme, counts, off=off, seed=seed, ox=OX, oy=OY)
     body = r.body()
+    xs, ys = [x for x, _ in r.pts], [y for _, y in r.pts]
+    dx = round((W - max(xs) - min(xs)) / 2)
+    # centred in its room; a tall city keeps clear of the header first, then of the dates
+    dy = (TOP + FOOT - max(ys) - min(ys)) / 2
+    dy = round(max(TOP - min(ys), min(dy, FOOT - max(ys))))
     total, _, cap = year_stats([[c or 0 for c in wk] for wk in counts])
     tier = TIER[cap] if total else "wilderness"
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{total:,} contributions in the last year, drawn as a {tier}">
 <style>{css(p, theme)}</style>
 <rect width="{W}" height="{H}" rx="18" fill="{p['bg']}"/>
-<g>{body}</g>
+<g transform="translate({dx} {dy})">{body}</g>
 <g font-family="{FONT}" fill="{p['text']}">
 <text x="56" y="58" font-size="14" letter-spacing="4" fill="{p['muted']}">A YEAR, BUILT</text>
 <text x="56" y="92" font-size="28" font-weight="700">{total:,} <tspan font-size="15" font-weight="400" fill="{p['muted']}">{n(total, "contribution")}</tspan></text>

@@ -12,14 +12,14 @@
 <a href="https://github.com/gnalab/axon">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="axon-card-cream.svg">
-  <img alt="axon" src="axon-card-dark.svg" width="360">
+  <img alt="axon" src="axon-card-dark.svg" width="300" align="left">
 </picture>
 </a>
 
-<br>
-
 The machines I use every day: an opinionated NixOS framework. If you want to know how I like things
 built, start here.
+
+<br clear="left">
 
 <br>
 
