@@ -1,8 +1,11 @@
-# Daily: the contribution year drawn as a world (python -m world) onto the `output` branch.
+# Daily and on a change to the generator: the contribution year drawn as a world (python -m world) onto the `output` branch.
 name: profile
 on:
   schedule: [{ cron: "0 4 * * *" }]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["world/**", ".github/workflows/profile.yml"]
 permissions:
   contents: write
 jobs:

@@ -9,10 +9,12 @@
 
 <br>
 
-<a href="https://github.com/gnalab/axon"><picture>
+<a href="https://github.com/gnalab/axon">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="axon-card-cream.svg">
   <img alt="axon" src="axon-card-dark.svg" width="360">
-</picture></a>
+</picture>
+</a>
 
 <br>
 
