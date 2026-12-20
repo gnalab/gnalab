@@ -1,10 +1,10 @@
-"""The 1280 × 620 frame: header, map, dates, motion."""
+"""The 1280 × 570 frame: header, map, dates, motion."""
 from .kit import ACCENT, PAL
 from .rules import TIER, generate, year_stats
 
-W, H = 1280, 620
+W, H = 1280, 570
 OX, OY = 110, 248      # grid origin before centring
-TOP, FOOT = 112, 572   # the map's room between the header and the dates
+TOP, FOOT = 112, 522   # the map's room between the header and the dates
 FONT = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
 BUDGET_KB, BUDGET_SHAPES = 400, 6000
 

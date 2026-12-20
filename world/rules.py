@@ -1,11 +1,11 @@
 """Year world: the rules, day -> tile.
 
-Grid: one column per week, 18 rows.
-  rows 0-4    back country (no data; grows from the days next to it)
-  rows 5-7    Sun, Mon, Tue
-  row  8      the main road (the timeline)
-  rows 9-12   Wed, Thu, Fri, Sat
-  rows 13-17  front country (no data)
+Grid: one column per week, 10 rows.
+  row  0      back country (no data; grows from the days next to it)
+  rows 1-3    Sun, Mon, Tue
+  row  4      the main road (the timeline)
+  rows 5-8    Wed, Thu, Fri, Sat
+  row  9      front country (no data)
 
 A day's contribution count decides HOW MUCH stands on its tile (the bucket and the height).
 Its neighbourhood decides WHAT IT LOOKS LIKE (country, town or city style).
@@ -14,9 +14,9 @@ import math
 
 from .kit import *
 
-DAY_ROW = [5, 6, 7, 9, 10, 11, 12]      # Sun..Sat
-ROAD_ROW = 8
-H = 18
+DAY_ROW = [1, 2, 3, 5, 6, 7, 8]      # Sun..Sat
+ROAD_ROW = 4
+H = 10
 DISTRICT = ["wild", "country", "country", "town", "town", "city", "city"]   # by district value 0..6
 
 # ---- normalisation
@@ -252,7 +252,7 @@ def generate(theme, counts, off=0, seed="gnalab", T=21.5, ox=0.0, oy=0.0, recent
                 continue
             rows = []
             for y in ys:
-                if y < 2 or y > H - 3:
+                if y < 1 or y > H - 2:
                     break
                 # a street only runs while a building stands beside it
                 if not any(b.get((c, y), 0) >= 1 and dist_of((c, y)) in ("town", "city") or b.get((c, y), 0) >= 2
