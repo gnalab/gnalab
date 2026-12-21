@@ -14,7 +14,7 @@
 </picture>
 </a>
 
-An opinionated NixOS framework for the machines I use every day. If you want to know how I like things built, start here.
+An opinionated NixOS framework for the machines I use every day.
 
 ### Things I work with
 
