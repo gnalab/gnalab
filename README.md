@@ -66,7 +66,7 @@
 
 ---
 
-<br>
+### Checkout what I am working on 
 
 <a href="https://github.com/gnalab/axon">
 <picture>
@@ -88,5 +88,5 @@ My last year on GitHub, grown into a little world.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gnalab/gnalab/output/world-dark.svg">
-  <img alt="contributions in the last year, grown into a small world" src="https://raw.githubusercontent.com/gnalab/gnalab/output/world-light.svg" width="100%">
+  <img alt="My last year on GitHub, grown into a small world" src="https://raw.githubusercontent.com/gnalab/gnalab/output/world-light.svg" width="100%">
 </picture>
