@@ -3,8 +3,18 @@
   <img alt="gna" src="img/banner-light.svg" width="100%">
 </picture>
 
-<br>
+---
 
+### What I'm working on
+
+<a href="https://github.com/gnalab/axon">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/axon-card-cream.svg">
+  <img alt="axon" src="img/axon-card-dark.svg" width="300">
+</picture>
+</a>
+
+An opinionated NixOS framework for the machines I use every day. If you want to know how I like things built, start here.
 
 ### Things I work with
 
@@ -52,39 +62,19 @@
     <img src="https://img.shields.io/badge/C%2B%2B-F1EEE8?logo=cplusplus&logoColor=1C1C22&style=flat-square" height="24" alt="C++">
 </picture>
 <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Vulkan-1C1C22?logo=vulkan&logoColor=F1EEE8&logoSize=auto&style=flat-square">
-    <img src="https://img.shields.io/badge/Vulkan-F1EEE8?logo=vulkan&logoColor=1C1C22&logoSize=auto&style=flat-square" height="24" alt="Vulkan">
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Vulkan-1C1C22?logo=vulkan&logoColor=F1EEE8&style=flat-square">
+    <img src="https://img.shields.io/badge/Vulkan-F1EEE8?logo=vulkan&logoColor=1C1C22&style=flat-square" height="24" alt="Vulkan">
 </picture>
 <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/OpenGL-1C1C22?logo=opengl&logoColor=F1EEE8&logoSize=auto&style=flat-square">
-    <img src="https://img.shields.io/badge/OpenGL-F1EEE8?logo=opengl&logoColor=1C1C22&logoSize=auto&style=flat-square" height="24" alt="OpenGL">
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/OpenGL-1C1C22?logo=opengl&logoColor=F1EEE8&style=flat-square">
+    <img src="https://img.shields.io/badge/OpenGL-F1EEE8?logo=opengl&logoColor=1C1C22&style=flat-square" height="24" alt="OpenGL">
 </picture>
 <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/HLSL_%C2%B7_GLSL-1C1C22?style=flat-square">
     <img src="https://img.shields.io/badge/HLSL_%C2%B7_GLSL-F1EEE8?style=flat-square" height="24" alt="HLSL / GLSL">
 </picture>
 
----
-
-### Checkout what I am working on 
-
-<a href="https://github.com/gnalab/axon">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/axon-card-cream.svg">
-  <img alt="axon" src="img/axon-card-dark.svg" width="300">
-</picture>
-</a>
-
-<p>The machines I use every day: </p>
-<p>an opinionated NixOS framework. If you want to know how I like things built, start here. </p>
-
-<br>
-
----
-
-<br>
-
-My last year on GitHub, grown into a little world.
+### My last year on GitHub
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gnalab/gnalab/output/world-dark.svg">
