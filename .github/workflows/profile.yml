@@ -1,22 +1,20 @@
-# Daily and on a change to the generator: the contribution year drawn as a world (python -m world) onto the `output` branch.
 name: profile
 on:
   schedule: [{ cron: "0 4 * * *" }]
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["world/**", ".github/workflows/profile.yml"]
+    paths: ["world.py", ".github/workflows/profile.yml"]
 permissions:
   contents: write
 jobs:
   world:
     runs-on: ubuntu-latest
+    env: 
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m world "${{ github.repository_owner }}" dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      # a branch of its own: the daily images stay out of main's history
+      - run: python3 world.py "$GITHUB_REPOSITORY_OWNER" dist
       - name: publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
